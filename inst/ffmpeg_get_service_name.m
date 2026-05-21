@@ -15,22 +15,23 @@
 ## this program; if not, see <http://www.gnu.org/licenses/>.
 
 ## -*- texinfo -*-
-## @deftypefn  {Function File} {@var{ret} =} ffmpeg_set_id3_struct_set 
-## (@var{id3_struct}, @var{value})
-## Set set of ID3 struct.
-## set value should be a string.
+## @deftypefn  {Function File} {@var{ret} =} ffmpeg_get_service_name (@var{input_filename})
+## Get service name of media file.
 ##
 ## @end deftypefn
-  
-function id3_struct = ffmpeg_set_id3_struct_set (id3_struct, value)
-  if (nargin != 2)
+
+function ret = ffmpeg_get_service_name (input_filename)
+  if (nargin != 1)
     print_usage ();
   endif
-  if (!isstruct(id3_struct))
+  if (!ischar(input_filename))
     print_usage ();
   endif
-  if (!ischar(value))
-    print_usage ();
-  endif
-  id3_struct.("set") = value;
+  metadata = ffmpeg_get_metadata(input_filename);
+  try
+    ret = metadata.service_name;
+  catch
+    # fallback to empty string
+    ret = "";
+  end_try_catch
 endfunction

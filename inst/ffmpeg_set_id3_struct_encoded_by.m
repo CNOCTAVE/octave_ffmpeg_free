@@ -15,23 +15,22 @@
 ## this program; if not, see <http://www.gnu.org/licenses/>.
 
 ## -*- texinfo -*-
-## @deftypefn  {Function File} {@var{ret} =} ffmpeg_get_subtitle (@var{input_filename})
-## Get subtitle of media file.
+## @deftypefn  {Function File} {@var{ret} =} ffmpeg_set_id3_struct_encoded_by 
+## (@var{id3_struct}, @var{value})
+## Set encoded_by of ID3 struct.
+## encoded_by value should be a string.
 ##
 ## @end deftypefn
-
-function ret = ffmpeg_get_subtitle (input_filename)
-  if (nargin != 1)
+  
+function id3_struct = ffmpeg_set_id3_struct_encoded_by (id3_struct, value)
+  if (nargin != 2)
     print_usage ();
   endif
-  if (!ischar(input_filename))
+  if (!isstruct(id3_struct))
     print_usage ();
   endif
-  metadata = ffmpeg_get_metadata(input_filename);
-  try
-    ret = metadata.subtitle;
-  catch
-    # fallback to empty string
-    ret = "";
-  end_try_catch
+  if (!ischar(value))
+    print_usage ();
+  endif
+  id3_struct.encoded_by = value;
 endfunction

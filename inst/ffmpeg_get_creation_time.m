@@ -15,12 +15,12 @@
 ## this program; if not, see <http://www.gnu.org/licenses/>.
 
 ## -*- texinfo -*-
-## @deftypefn  {Function File} {@var{ret} =} ffmpeg_get_mood (@var{input_filename})
-## Get mood of media file.
+## @deftypefn  {Function File} {@var{ret} =} ffmpeg_get_creation_time (@var{input_filename})
+## Get creation time of media file.
 ##
 ## @end deftypefn
 
-function ret = ffmpeg_get_mood (input_filename)
+function ret = ffmpeg_get_creation_time (input_filename)
   if (nargin != 1)
     print_usage ();
   endif
@@ -29,7 +29,7 @@ function ret = ffmpeg_get_mood (input_filename)
   endif
   metadata = ffmpeg_get_metadata(input_filename);
   try
-    ret = metadata.mood;
+    ret = metadata.creation_time;
   catch
     # fallback to empty string
     ret = "";

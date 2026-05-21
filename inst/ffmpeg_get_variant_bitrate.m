@@ -15,22 +15,23 @@
 ## this program; if not, see <http://www.gnu.org/licenses/>.
 
 ## -*- texinfo -*-
-## @deftypefn  {Function File} {@var{ret} =} ffmpeg_set_id3_struct_subtitle 
-## (@var{id3_struct}, @var{value})
-## Set subtitle of ID3 struct.
-## subtitle value should be a string.
+## @deftypefn  {Function File} {@var{ret} =} ffmpeg_get_variant_bitrate (@var{input_filename})
+## Get variant bitrate of media file.
 ##
 ## @end deftypefn
-  
-function id3_struct = ffmpeg_set_id3_struct_subtitle (id3_struct, value)
-  if (nargin != 2)
+
+function ret = ffmpeg_get_variant_bitrate (input_filename)
+  if (nargin != 1)
     print_usage ();
   endif
-  if (!isstruct(id3_struct))
+  if (!ischar(input_filename))
     print_usage ();
   endif
-  if (!ischar(value))
-    print_usage ();
-  endif
-  id3_struct.subtitle = value;
+  metadata = ffmpeg_get_metadata(input_filename);
+  try
+    ret = metadata.variant_bitrate;
+  catch
+    # fallback to empty string
+    ret = "";
+  end_try_catch
 endfunction

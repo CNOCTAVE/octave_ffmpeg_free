@@ -18,14 +18,11 @@
 #include <vector>
 extern "C" {
 #include <libavformat/avformat.h>
-#include <libavcodec/avcodec.h>
-#include <libavutil/opt.h>
-#include <libavutil/imgutils.h>
-#include <libswresample/swresample.h>
 }
 
 #include <octave/oct.h>
 #include <octave/ov-base.h>
+#include "print_ffmpeg_error.h"
 
 
 DEFUN_DLD (ffmpeg_get_metadata, args, , "\
@@ -44,69 +41,33 @@ Input mp3 filename @var{input_filename}, return @var{metadata}.\n\
     error ("ffmpeg_get_metadata: input_filename should not be empty");
   const char* input_filename = args(0).string_value ().c_str ();
 
-  AVFormatContext* formatContext = nullptr;
-  // Open input file, and allocate format context for the input file
-  if (avformat_open_input(&formatContext, input_filename, nullptr, nullptr) != 0) {
-    std::string concatenated = std::string("Could not open input file: ") + std::string(input_filename);
-    error ("%s", concatenated.c_str());
-  }
-
-  // Retrieve stream information
-  if (avformat_find_stream_info(formatContext, nullptr) < 0) {
-    avformat_close_input(&formatContext);
-    error ("Could not find stream information");
-  }
-
-  // 创建一个 octave_map 来存储元数据
+  AVFormatContext* ifmt_ctx = nullptr;
+  AVDictionaryEntry* tag = nullptr;
   octave_map metadata;
+  int ret = 0;
+  // ---------------------- 1. 打开源文件并读取格式信息 ----------------------
+  ret = avformat_open_input(&ifmt_ctx, input_filename, nullptr, nullptr);
+  if (ret < 0) {
+      print_ffmpeg_error(ret, "avformat_open_input");
+      goto end;
+  }
+
+  // 获取流信息（必须调用，否则无法获取音视频流、元数据等）
+  ret = avformat_find_stream_info(ifmt_ctx, nullptr);
+  if (ret < 0) {
+      print_ffmpeg_error(ret, "avformat_find_stream_info");
+      goto end;
+  }
 
   // 遍历 AVFormatContext 的元数据
-  AVDictionaryEntry* tag = nullptr;
-  while ((tag = av_dict_get(formatContext->metadata, "", tag, AV_DICT_IGNORE_SUFFIX))) {
+  while ((tag = av_dict_get(ifmt_ctx->metadata, "", tag, AV_DICT_IGNORE_SUFFIX))) {
     std::string entry = std::string(tag->key) + ": " + std::string(tag->value);
     metadata.setfield(std::string(tag->key), Cell(octave_value(std::string(tag->value))));
   }
 
-  // Find the first audio stream
-  AVCodecParameters* codecParameters = nullptr;
-  int audioStreamIndex = -1;
-  for (unsigned int i = 0; i < formatContext->nb_streams; i++) {
-    if (formatContext->streams[i]->codecpar->codec_type == AVMEDIA_TYPE_AUDIO) {
-      audioStreamIndex = i;
-      codecParameters = formatContext->streams[i]->codecpar;
-      break;
-    }
-  }
-
-  if (audioStreamIndex == -1) {
-    avformat_close_input(&formatContext);
-    error ("Could not find an audio stream in the input file");
-  }
-
-  // Find the decoder for the audio stream
-  const AVCodec* codec = avcodec_find_decoder(codecParameters->codec_id);
-  if (codec == nullptr) {
-    avformat_close_input(&formatContext);
-    error ("Unsupported codec");
-  }
-
-  AVCodecContext* codecContext = avcodec_alloc_context3(codec);
-  if (avcodec_parameters_to_context(codecContext, codecParameters) < 0) {
-    avcodec_free_context(&codecContext);
-    avformat_close_input(&formatContext);
-    error ("Could not copy codec parameters to codec context");
-  }
-
-  // Open codec
-  if (avcodec_open2(codecContext, codec, nullptr) < 0) {
-    avcodec_free_context(&codecContext);
-    avformat_close_input(&formatContext);
-    error ("Could not open codec");
-  }
-
-  // Clean up and close
-  avcodec_free_context(&codecContext);
-  avformat_close_input(&formatContext);
+end:
+  // ---------------------- 资源释放（必须按顺序，避免内存泄漏） ----------------------
+  if (ifmt_ctx) avformat_close_input(&ifmt_ctx);
   retval = octave_value (metadata);
 
   return retval;

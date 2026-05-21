@@ -15,12 +15,12 @@
 ## this program; if not, see <http://www.gnu.org/licenses/>.
 
 ## -*- texinfo -*-
-## @deftypefn  {Function File} {@var{ret} =} ffmpeg_get_set (@var{input_filename})
-## Get set of media file.
+## @deftypefn  {Function File} {@var{ret} =} ffmpeg_get_performer (@var{input_filename})
+## Get performer of media file.
 ##
 ## @end deftypefn
 
-function ret = ffmpeg_get_set (input_filename)
+function ret = ffmpeg_get_performer (input_filename)
   if (nargin != 1)
     print_usage ();
   endif
@@ -29,7 +29,7 @@ function ret = ffmpeg_get_set (input_filename)
   endif
   metadata = ffmpeg_get_metadata(input_filename);
   try
-    ret = metadata.("set");
+    ret = metadata.performer;
   catch
     # fallback to empty string
     ret = "";
