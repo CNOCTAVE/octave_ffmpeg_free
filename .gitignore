@@ -34,3 +34,6 @@
 *.docx
 *Zone.Identifier
 .vscode/
+.atomcode/
+*.oct
+task.md

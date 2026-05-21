@@ -1,1 +1,26 @@
- ** First release.
+ ** Version 0.2.0 (2025-01-06)
+  ** 新增音频处理模块：
+    - ffmpeg_audio_open: 音频打开、解码、读取为数值矩阵
+    - ffmpeg_audio_encode: 音频编码写入文件
+    - ffmpeg_audio_filter: FFmpeg filtergraph 音频滤镜
+    - ffmpeg_audio_spectrum: FFT 频谱分析
+    - ffmpeg_audio_waveform: 波形包络提取
+    - ffmpeg_audio_features: 声学特征 (ZCR/谱质心/滚降/MFCC)
+    - ffmpeg_lrc_parse: LRC 歌词解析
+  ** 新增视频处理模块：
+    - ffmpeg_video_open: 视频打开、解码为 4D 数组
+    - ffmpeg_video_filter: FFmpeg filtergraph 视频滤镜
+    - ffmpeg_video_to_images: 视频帧提取/保存为图像
+    - ffmpeg_video_motion: 帧差法运动检测
+    - ffmpeg_video_scene: 直方图场景切换检测
+    - ffmpeg_video_quality: PSNR/SSIM 质量评估
+  ** 新增元数据功能：
+    - ffmpeg_side_data: 包边数据 (Side Data) 读取
+    - 新增多个 ffmpeg_get_* 元数据提取函数
+  ** 构建系统更新：
+    - Makefile 新增 swscale/swresample/avfilter 链接
+    - INDEX 按功能模块分组
+  ** 文档更新：
+    - 完善 texinfo 帮助字符串
+
+ ** First release (0.1.0).

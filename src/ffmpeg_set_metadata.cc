@@ -104,7 +104,7 @@ set metadata for the file.\n\
   }
 
   // ---------------------- 4. 匹配源/目标流（MP3仅音频流） ----------------------
-  for (int i = 0; i < ifmt_ctx->nb_streams; i++) {
+  for (unsigned int i = 0; i < ifmt_ctx->nb_streams; i++) {
       AVStream *in_stream = ifmt_ctx->streams[i];
       AVStream *out_stream = avformat_new_stream(ofmt_ctx, nullptr);
       if (!out_stream) {

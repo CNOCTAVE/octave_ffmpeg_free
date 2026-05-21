@@ -4,8 +4,25 @@ FLAGGED_MKOCTFILE = @MKOCTFILE@ @XTRA_CXXFLAGS@ @CXXFLAGS@
 ## shared libraries. Because of this, we need to create object files for
 ## our "shared" libraries and statically link to selected oct files.
 
-OCT_FILES = ffmpeg_get_metadata.oct ffmpeg_set_metadata.oct av_dump_format.oct \
-            ffmpeg_save_audio_cover.oct
+OCT_FILES = \
+  av_dump_format.oct \
+  ffmpeg_audio_encode.oct \
+  ffmpeg_audio_features.oct \
+  ffmpeg_audio_filter.oct \
+  ffmpeg_audio_open.oct \
+  ffmpeg_audio_spectrum.oct \
+  ffmpeg_audio_waveform.oct \
+  ffmpeg_get_metadata.oct \
+  ffmpeg_lrc_parse.oct \
+  ffmpeg_save_audio_cover.oct \
+  ffmpeg_set_metadata.oct \
+  ffmpeg_side_data.oct \
+  ffmpeg_video_filter.oct \
+  ffmpeg_video_motion.oct \
+  ffmpeg_video_open.oct \
+  ffmpeg_video_quality.oct \
+  ffmpeg_video_scene.oct \
+  ffmpeg_video_to_images.oct
 
 M_FILES = @M_FILES@
 
@@ -17,7 +34,9 @@ all: ${OCT_FILES} ${M_FILES}
 	$(FLAGGED_MKOCTFILE) -c $<
 
 %.oct: %.cc
-	$(FLAGGED_MKOCTFILE) $< -I/usr/include/ffmpeg -lavformat -lavcodec -lavutil -lswresample
+	$(FLAGGED_MKOCTFILE) $< \
+	  -I/usr/include/ffmpeg \
+	  -lavformat -lavcodec -lavutil -lswresample -lswscale -lavfilter
 
 %.m: %.m.in
 	cp $< $@
