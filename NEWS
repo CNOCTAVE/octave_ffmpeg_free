@@ -1,3 +1,8 @@
+ ** Version 2.0.0 (2026-08-18)
+  ** Update for FFmpeg 9 API:
+    - Adapt C++ source to FFmpeg 9 API changes
+    - Build against FFmpeg 9.0.1
+
  ** Version 0.2.0 (2025-01-06)
   ** 新增音频处理模块：
     - ffmpeg_audio_open: 音频打开、解码、读取为数值矩阵

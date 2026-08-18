@@ -127,6 +127,7 @@ octave_ffmpeg_free/
 ```
 
 ## Version History
+- **2.0.0** (2026-08-18): Update for FFmpeg 9 API
 - **0.2.0** (2025-01-06): Audio/video processing, media analysis, enhanced metadata
 - **0.1.0** (2024): Initial release with metadata support
 

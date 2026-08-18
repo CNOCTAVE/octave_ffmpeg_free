@@ -133,32 +133,24 @@ Output:\n\
     }
 
   // ---- 3. Create buffer sink ----
+  // In FFmpeg 9 the abuffersink constraint options are no longer runtime
+  // options (and av_opt_set_int_list was removed), so the supported
+  // sample_fmts / sample_rates / channel_layouts must be supplied as the
+  // filter argument string at creation time. The option names were also
+  // renamed: sample_fmts -> sample_formats, sample_rates -> samplerates.
   AVFilterContext *buffersink_ctx = nullptr;
+  char sink_args[512];
+  snprintf (sink_args, sizeof (sink_args),
+            "sample_formats=flt:samplerates=%d:channel_layouts=0x%llx",
+            sample_rate, (unsigned long long)ch_layout.u.mask);
   ret = avfilter_graph_create_filter (&buffersink_ctx, buffersink, "out",
-                                      nullptr, nullptr, filter_graph);
+                                      sink_args, nullptr, filter_graph);
   if (ret < 0)
     {
       print_ffmpeg_error (ret, "avfilter_graph_create_filter (buffersink)");
       avfilter_graph_free (&filter_graph);
       return retval;
     }
-
-  // Set output sample format for sink - float
-  // Note: av_buffersink_set_sample_fmts was removed in FFmpeg 5.0+,
-  // use av_opt_set_int_list instead
-  enum AVSampleFormat sample_fmts[] = { AV_SAMPLE_FMT_FLT, AV_SAMPLE_FMT_NONE };
-  av_opt_set_int_list (buffersink_ctx, "sample_fmts", (const int *)sample_fmts,
-                       AV_SAMPLE_FMT_NONE, AV_OPT_SEARCH_CHILDREN);
-
-  // Set output sample rates
-  int sample_rates[] = { sample_rate, -1 };
-  av_opt_set_int_list (buffersink_ctx, "sample_rates", (const int *)sample_rates,
-                       -1, AV_OPT_SEARCH_CHILDREN);
-
-  // Set output channel layouts
-  int64_t ch_layouts[] = { (int64_t)ch_layout.u.mask, -1 };
-  av_opt_set_int_list (buffersink_ctx, "channel_layouts", (const int64_t *)ch_layouts,
-                       -1, AV_OPT_SEARCH_CHILDREN);
 
   // ---- 4. Parse filter description and link ----
   // Create a filter chain: [in] -> filter_desc -> [out]

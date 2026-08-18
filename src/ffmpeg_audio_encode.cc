@@ -140,7 +140,19 @@ Input:\n\
 
   // ---- 4. Set codec parameters ----
   codec_ctx->sample_rate = sample_rate;
-  codec_ctx->sample_fmt = codec->sample_fmts ? codec->sample_fmts[0] : AV_SAMPLE_FMT_FLTP;
+  // FFmpeg 9 removed the sample_fmts field from AVCodec. Query the supported
+  // sample formats through avcodec_get_supported_config instead.
+  {
+    const AVSampleFormat *fmts = nullptr;
+    int nb_fmts = 0;
+    if (avcodec_get_supported_config (nullptr, codec,
+                                      AV_CODEC_CONFIG_SAMPLE_FORMAT, 0,
+                                      (const void **)&fmts, &nb_fmts) >= 0
+        && fmts && nb_fmts > 0)
+      codec_ctx->sample_fmt = fmts[0];
+    else
+      codec_ctx->sample_fmt = AV_SAMPLE_FMT_FLTP;
+  }
   av_channel_layout_default (&codec_ctx->ch_layout, nb_channels);
   codec_ctx->bit_rate = 128000; // default 128 kbps
 

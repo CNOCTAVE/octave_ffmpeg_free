@@ -37,3 +37,6 @@
 .atomcode/
 *.oct
 task.md
+
+ffmpeg-9.0.1/
+octave-workspace
