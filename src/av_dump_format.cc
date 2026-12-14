@@ -40,7 +40,8 @@ Input mp3 filename @var{input_filename} and call av_dump_format(). Always return
     error ("ffmpeg_get_metadata: input_filename should be a string");
   if (args(0).isempty ())
     error ("ffmpeg_get_metadata: input_filename should not be empty");
-  const char* input_filename = args(0).string_value ().c_str ();
+  std::string filename = args(0).string_value ();
+  const char* input_filename = filename.c_str ();
 
   AVFormatContext* formatContext = nullptr;
   // Open input file, and allocate format context for the input file

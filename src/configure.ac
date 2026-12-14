@@ -7,7 +7,7 @@
 ## without any warranty.
 
 AC_PREREQ([2.67])
-AC_INIT([octave_ffmpeg_free], [2.0.0])
+AC_INIT([octave_ffmpeg_free], [3.0.0])
 
 AC_CONFIG_HEADERS([config.h])
 
@@ -23,11 +23,12 @@ if test -z "$MKOCTFILE"; then
   AC_MSG_ERROR([*** 'mkoctfile' not found.])
 fi
 
-dnl CXX is the compiler including options such as -std=c++11.
+dnl CXX is the compiler reported by mkoctfile. Octave 10+ headers require
+dnl C++17 (std::pmr), so pass -std=c++17 instead of AC_PROG_CXX's C++11 switch.
 CXX=`${MKOCTFILE} -p CXX`
 AC_PROG_CXX
 
-CXX11_SWITCH=$(echo "$CXX" | $SED "s,^$CXX,,")
+CXX11_SWITCH="-std=c++17"
 MKOCTFILE="$MKOCTFILE $CXX11_SWITCH"
 
 dnl Pick up any warnings as soon as possible.

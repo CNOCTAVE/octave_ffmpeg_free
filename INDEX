@@ -48,6 +48,35 @@ Metadata
  ffmpeg_get_variant_bitrate
  ffmpeg_get_pixel_format
  ffmpeg_get_video_size
+FFmpeg Tutorial (numeric returns, FFmpeg library based)
+ ffmpeg_media_info
+ ffmpeg_video_read
+ ffmpeg_audio_read
+ ffmpeg_audio_filter_file
+ ffmpeg_video_filter_file
+ ffmpeg_loudness
+ ffmpeg_audio_stats
+ ffmpeg_silence_detect
+ ffmpeg_phase_detect
+ ffmpeg_metadata_edit
+ ffmpeg_cover_extract
+ ffmpeg_audio_visualize
+ ffmpeg_audio_mix
+ ffmpeg_media_concat
+ ffmpeg_images_to_video
+ ffmpeg_media_decode_to_matrix
+ ffmpeg_matrix_encode_to_media
+FFmpeg Cookbook (library based, no command line)
+ ffmpeg_clip
+ ffmpeg_transform
+ ffmpeg_remux
+ ffmpeg_pcm
+ ffmpeg_extract_frame
+ ffmpeg_overlay
+ ffmpeg_concat
+ ffmpeg_mix_audio
+FFmpeg Cookbook examples mapped to Octave (docs/index.html section 9, 1.html..63.html)
+Metadata setters
  ffmpeg_set_id3_struct_album
  ffmpeg_set_id3_struct_album_artist
  ffmpeg_set_id3_struct_artist

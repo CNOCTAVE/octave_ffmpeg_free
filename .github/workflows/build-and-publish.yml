@@ -21,4 +21,4 @@ jobs:
       # uncomment this on demand
       - run: sudo chmod -R a+x octave_ffmpeg_free/inst
       - run: tar --warning=no-file-changed --exclude='octave_ffmpeg_free/.git' --exclude='octave_ffmpeg_free/.github' -czvf octave_ffmpeg_free.tar.gz octave_ffmpeg_free
-      - run: gh release upload 2.0.0 octave_ffmpeg_free.tar.gz --repo $GITHUB_REPOSITORY
+      - run: gh release upload 3.0.0 octave_ffmpeg_free.tar.gz --repo $GITHUB_REPOSITORY

@@ -2837,7 +2837,7 @@ if test "x$ac_prog_cxx_stdcxx" != "xcxx11"; then
   as_fn_error $? "** could not find a C++11 compiler" "$LINENO" 5
 fi
 
-CXX11_SWITCH=$(echo "$CXX" | $SED "s,^$image_save_CXX,,")
+CXX11_SWITCH="-std=c++17"
 MKOCTFILE="$MKOCTFILE $CXX11_SWITCH"
 CXX="$image_save_CXX"
 

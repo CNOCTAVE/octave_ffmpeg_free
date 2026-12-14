@@ -1,3 +1,36 @@
+ ** Version 3.0.0 (2026-12-14)
+  ** 新增 FFmpeg 教程函数（数值返回，直接调用 FFmpeg C 库）：
+    - ffmpeg_media_info: 读取媒体格式、流与标签信息
+    - ffmpeg_video_read / ffmpeg_audio_read: 解码为 Octave 矩阵
+    - ffmpeg_audio_filter_file / ffmpeg_video_filter_file: 文件级滤镜并返回数值
+    - ffmpeg_loudness / ffmpeg_audio_stats: 响度 (LUFS/真峰值) 与统计
+      (峰值/RMS/动态范围/直流偏移/削波样本等)
+    - ffmpeg_silence_detect / ffmpeg_phase_detect: 静音区间与立体声相位相关性
+    - ffmpeg_metadata_edit / ffmpeg_cover_extract: 内存元数据修改与封面提取
+    - ffmpeg_audio_visualize / ffmpeg_audio_mix / ffmpeg_media_concat /
+      ffmpeg_images_to_video: 波形频谱图、混音、拼接、图片序列转帧
+  ** 新增矩阵与媒体互转：
+    - ffmpeg_media_decode_to_matrix: 任意媒体解码为 Octave 数值，返回 info
+    - ffmpeg_matrix_encode_to_media: 按数据形状写回音频/视频/图片，支持音轨混流
+    - 支持音频 NxM、视频 HxWx3xN、图片 HxWx3 三种格式与编码器回退
+  ** 新增《FFmpeg 实用宝典》(https://www.cnoctave.top/4.html)封装函数（8 个，全走 C 库，不 fork 命令行）：
+    - ffmpeg_clip / ffmpeg_transform / ffmpeg_remux / ffmpeg_pcm
+    - ffmpeg_extract_frame / ffmpeg_overlay / ffmpeg_concat / ffmpeg_mix_audio
+    - 共享参数解析器，start/end/duration/width/height/fps/sample_rate/channels/
+      loop/copy 等公共参数语义一致
+  ** 文档更新：
+    - docs/index.html 新增矩阵互转、宝典函数、63 例逐条对照
+      (408 条命令行 / 408 个 Octave 用例)
+    - 侧边栏补全 74 个跳转目标；README 补全能力与实际用途描述
+  ** 问题修复：
+    - 修复 ff_video_to_ndarray 列主序索引错误（非方形帧错位）
+    - 修复立体声解码交织序与消费端平面序不一致导致的声道错乱
+    - 修复 AVERROR(EOF) 误判、滤镜图音频格式、AAC 采样 FIFO、编码器类型校验
+    - 修复 copy 关键帧、concat 绝对路径/DTS/loop、视频时间基与 setpts 变速
+    - 修复多处 string_value().c_str() 悬空指针
+  ** 构建与测试：
+    - Makefile 的 %.oct 规则纳入头文件依赖，避免改头文件后陈旧编译
+
  ** Version 2.0.0 (2026-08-18)
   ** Update for FFmpeg 9 API:
     - Adapt C++ source to FFmpeg 9 API changes

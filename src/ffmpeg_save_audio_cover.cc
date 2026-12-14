@@ -46,8 +46,10 @@ save audio cover of the file.\n\
     error ("ffmpeg_save_audio_cover: output_filename should be a string");
   if (args(1).isempty ())
     error ("ffmpeg_save_audio_cover: output_filename should not be empty");
-  const char* input_filename = args(0).string_value ().c_str ();
-  const char* output_filename = args(1).string_value ().c_str ();
+  std::string input_str = args(0).string_value ();
+  std::string output_str = args(1).string_value ();
+  const char* input_filename = input_str.c_str ();
+  const char* output_filename = output_str.c_str ();
   AVFormatContext *ifmt_ctx = nullptr;
   AVPacket pkt;
   av_init_packet(&pkt);

@@ -22,7 +22,32 @@ OCT_FILES = \
   ffmpeg_video_open.oct \
   ffmpeg_video_quality.oct \
   ffmpeg_video_scene.oct \
-  ffmpeg_video_to_images.oct
+  ffmpeg_video_to_images.oct \
+  ffmpeg_media_info.oct \
+  ffmpeg_video_read.oct \
+  ffmpeg_audio_read.oct \
+  ffmpeg_audio_filter_file.oct \
+  ffmpeg_video_filter_file.oct \
+  ffmpeg_loudness.oct \
+  ffmpeg_audio_stats.oct \
+  ffmpeg_silence_detect.oct \
+  ffmpeg_phase_detect.oct \
+  ffmpeg_metadata_edit.oct \
+  ffmpeg_cover_extract.oct \
+  ffmpeg_audio_visualize.oct \
+  ffmpeg_audio_mix.oct \
+  ffmpeg_media_concat.oct \
+  ffmpeg_images_to_video.oct \
+  ffmpeg_media_decode_to_matrix.oct \
+  ffmpeg_matrix_encode_to_media.oct \
+  ffmpeg_clip.oct \
+  ffmpeg_extract_frame.oct \
+  ffmpeg_remux.oct \
+  ffmpeg_transform.oct \
+  ffmpeg_overlay.oct \
+  ffmpeg_concat.oct \
+  ffmpeg_mix_audio.oct \
+  ffmpeg_pcm.oct
 
 M_FILES = @M_FILES@
 
@@ -33,9 +58,9 @@ all: ${OCT_FILES} ${M_FILES}
 %.o: %.cc %.h
 	$(FLAGGED_MKOCTFILE) -c $<
 
-%.oct: %.cc
+%.oct: %.cc $(wildcard *.h)
 	$(FLAGGED_MKOCTFILE) $< \
-	  -I/usr/include/ffmpeg \
+	  -L/usr/lib \
 	  -lavformat -lavcodec -lavutil -lswresample -lswscale -lavfilter
 
 %.m: %.m.in

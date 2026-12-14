@@ -2,6 +2,28 @@
 
 The octave_ffmpeg_free package provides a comprehensive multimedia processing
 toolkit for GNU Octave, based on FFmpeg-free libraries.
+It provides C/C++ low-level loadable functions and Octave wrapper functions
+for audio processing, video processing, metadata management, and media
+analysis. Media can be decoded into Octave matrices, processed with Octave
+code, and encoded back to files. The package also provides loadable
+functions for the 63 examples in the FFmpeg Cookbook. They call the FFmpeg C
+libraries directly, without invoking an external ffmpeg executable or
+building command strings. All these functions share one option parser, so
+common options such as start, end, duration, width, height, fps, sample_rate,
+channels, loop, and copy have the same meaning everywhere.
+Practical uses documented in the package include:
+Video: clip and trim, screenshot, mosaic and black-out regions, crop,
+overlay and text watermarks, subtitles, image sequences, scale, frame
+rate and pixel format changes, rotate, concat, intro/outro, timestamp repair.
+Audio: cut, convert, mix, vocal removal/isolation, speed and pitch
+changes, fade in/out, echo, reverb, denoise, EQ, loudness normalization,
+sample-rate/channel changes, PCM decoding, album art, LRC lyrics parsing.
+Analysis: waveform and spectrum, motion and scene detection, PSNR,
+SSIM, acoustic features (ZCR, spectral centroid, rolloff, MFCC),
+loudness (LUFS), true peak, dynamic range, clipping, silence, phase
+correlation, channel balance, DC offset, clicks, background noise.
+Metadata: read/write tags and ID3, cover art extraction, side data.
+Media/matrix round trips: decode to Octave matrices, process, encode back.
 
 ## Features
 
@@ -127,7 +149,7 @@ octave_ffmpeg_free/
 ```
 
 ## Version History
-- **2.0.0** (2026-08-18): Update for FFmpeg 9 API
+- **3.0.0** (2026-08-18): Update for FFmpeg 9 API
 - **0.2.0** (2025-01-06): Audio/video processing, media analysis, enhanced metadata
 - **0.1.0** (2024): Initial release with metadata support
 

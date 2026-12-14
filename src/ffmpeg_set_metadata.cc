@@ -50,8 +50,13 @@ set metadata for the file.\n\
     error ("ffmpeg_set_metadata: output_filename should not be empty");
   if (! args(2).isstruct ())
     error ("ffmpeg_set_metadata: metadata_dict should be a map");
-  const char* input_filename = args(0).string_value ().c_str ();
-  const char* output_filename = args(1).string_value ().c_str ();
+  // Keep the strings alive: taking c_str() off a temporary std::string leaves
+  // a dangling pointer once the full expression ends, and avformat_open_input
+  // then sees garbage instead of the path.
+  std::string input_str = args(0).string_value ();
+  std::string output_str = args(1).string_value ();
+  const char* input_filename = input_str.c_str ();
+  const char* output_filename = output_str.c_str ();
   octave_map metadata_dict = args(2).map_value ();
   AVFormatContext *ifmt_ctx = nullptr, *ofmt_ctx = nullptr;
   AVDictionary *metadata = nullptr;
